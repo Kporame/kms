@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  kms-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: kms-app
+    restart: unless-stopped
+    ports:
+      - "3055:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
